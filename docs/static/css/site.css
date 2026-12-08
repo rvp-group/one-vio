@@ -13,7 +13,7 @@
   --fig-bg: #FFFFFF; --map: #C4C4C4; --map-local: #696969; --grid3d: #E2E2E2; --scene-bg: #FFFFFF;
   --ink-drone: #0E6B73; --ink-handheld: #8A5A12; --ink-glasses: #5B3E96; --ink-car: #A13A3A;
   --shadow: 0 1px 2px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .06);
-  --r-sm: 10px; --r-lg: 16px; --w: 1100px; --w-text: 720px;
+  --r-sm: 10px; --r-lg: 16px; --w: 1100px;
   color-scheme: light;
 }
 :root[data-theme="dark"] {
@@ -39,7 +39,6 @@ img { max-width: 100%; height: auto; display: block; }
   padding: 10px 16px; border-radius: var(--r-sm); z-index: 100; }
 .skip:focus { left: 16px; }
 .wrap { max-width: var(--w); margin: 0 auto; padding: 0 24px; }
-.text { max-width: var(--w-text); }
 .math { font: italic 400 1.21em/1 KaTeX_Math, "Latin Modern Math", serif; white-space: nowrap; }
 .math b { font: normal 700 1em/1 KaTeX_Main, serif; }
 .math .rm { font: normal 400 1em/1 KaTeX_Main, serif; }
@@ -105,7 +104,7 @@ figure { margin: 0; }
 .fig { background: var(--fig-bg); border-radius: var(--r-lg); padding: 20px; border: 1px solid var(--line); }
 :root[data-theme="dark"] .fig { border-color: transparent; }
 .fig img { width: 100%; cursor: zoom-in; }
-figcaption { color: var(--muted); font-size: 15px; line-height: 1.6; margin-top: 14px; max-width: 920px; }
+figcaption { color: var(--muted); font-size: 15px; line-height: 1.6; margin-top: 14px; }
 figcaption b { color: var(--ink); font-weight: 500; }
 .teaser { padding-top: 8px; border-top: 0; }
 .teaser figcaption { margin-left: auto; margin-right: auto; text-align: left; }
@@ -161,10 +160,10 @@ details.more summary::before { content: "+"; display: inline-grid; place-items: 
 details.more[open] summary::before { content: "\2212"; }
 details.more .figgrid { margin: 0 0 20px; }
 
-.bib { position: relative; }
+.bib-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.bib-head h2 { margin: 0; }
 .bib pre { background: var(--surface); border-radius: var(--r-lg); padding: 22px 24px; margin: 0; overflow-x: auto;
   font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); }
-.bib .copy { position: absolute; top: 12px; right: 12px; }
 .copy { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px;
   border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: 500 14px Roboto, sans-serif; cursor: pointer; }
 .copy:hover { background: var(--surface-2); }
@@ -287,7 +286,7 @@ dialog.lightbox button { position: fixed; top: 16px; right: 16px; }
 .endcard .t { color: var(--muted); }
 .endcard b { font-weight: 500; font-variant-numeric: tabular-nums; }
 .endcard .tag { margin-left: auto; color: var(--muted); font-size: 12.5px; }
-.player-notes { margin: 24px 0 0; max-width: 860px; font-size: 15px; color: var(--muted); }
+.player-notes { margin: 24px 0 0; font-size: 15px; color: var(--muted); }
 .player-notes b { color: var(--ink); font-weight: 500; }
 .kbd { font: 500 12px ui-monospace, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--ink); background: var(--bg); }
 .loading::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(127 127 127 / .08), transparent);

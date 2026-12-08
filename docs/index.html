@@ -78,7 +78,7 @@
 
   <section id="abstract" class="abstract">
     <div class="wrap">
-      <div class="text" style="margin: 0 auto;">
+      <div>
         <p class="eyebrow">Abstract</p>
         <p>Visual-inertial odometry requires the camera intrinsics and the extrinsics to an inertial measurement unit (IMU),
           which are often unknown or outdated. Learned odometry usually assumes a calibrated pinhole camera, and classical
@@ -99,8 +99,9 @@
     <div class="wrap">
       <p class="eyebrow">Interactive demo</p>
       <h2>One-VIO started without calibration</h2>
-      <p class="lead text">One-VIO starts without intrinsics and without camera-IMU calibration. We use the official
-        calibration only to measure the errors.</p>
+      <p class="lead">One-VIO starts without intrinsics and without camera-IMU calibration. We use the official
+        calibration only to measure the errors. All experiments, on every dataset and sequence, use a single
+        configuration, without any tuning.</p>
 
       <div class="player" id="player" tabindex="0" aria-label="Demo player. Space: play or pause. Arrows: step. Brackets: previous or next sequence.">
         <div class="ds-tabs" id="ds-tabs" role="tablist" aria-label="Dataset"></div>
@@ -197,7 +198,7 @@
     <div class="wrap">
       <p class="eyebrow">Method</p>
       <h2>One camera model for any lens, constrained by a lens prior and the gyroscope</h2>
-      <p class="lead text">One-VIO is a sparse learned visual-inertial odometry. It estimates the
+      <p class="lead">One-VIO is a sparse learned visual-inertial odometry. It estimates the
         intrinsics jointly with the poses by bundle adjustment, and an inertial back-end adds metric scale and the
         camera-IMU calibration.</p>
       <figure>
@@ -217,7 +218,7 @@
       </ul>
 
       <h3>Initialization without calibration</h3>
-      <p class="text">Existing initializers need a calibrated camera. Ours first estimates the intrinsics.</p>
+      <p>Existing initializers need a calibrated camera. Ours first estimates the intrinsics.</p>
       <figure>
         <div class="fig"><img src="static/fig/init.webp" width="2200" height="374" loading="lazy"
              alt="The four steps of the initialization: visual start-up with the intrinsics, rotation calibration, alignment and lever arm, and the joint visual-inertial optimization."></div>
@@ -238,7 +239,7 @@
     <div class="wrap">
       <p class="eyebrow">Results</p>
       <h2>Knowing the calibration barely changes how One-VIO performs, whereas it decides whether the competitors track at all</h2>
-      <p class="lead text">We compare One-VIO with 12 established systems on 134 sequences of seven datasets, given the
+      <p class="lead">We compare One-VIO with 12 established systems on 134 sequences of seven datasets, given the
         official calibration, a nominal one from the camera datasheet, or none. 109 of the sequences are held out.</p>
       <div class="stats">
         <div class="stat"><div class="big">101<small>/109</small></div>
@@ -350,7 +351,10 @@
   <section id="bibtex">
     <div class="wrap">
       <p class="eyebrow">Citation</p>
-      <h2>BibTeX</h2>
+      <div class="bib-head">
+        <h2>BibTeX</h2>
+        <button class="copy" type="button" data-copy="bibtex-text"><svg width="16" height="16"><use href="#i-copy"/></svg><span>Copy</span></button>
+      </div>
       <div class="bib">
         <pre id="bibtex-text">@misc{digiammarino2026onevio,
   title         = {One-VIO: Intrinsics and Extrinsics Calibration-Free Learned Visual-Inertial Odometry for Any Lens},
@@ -360,7 +364,6 @@
   archivePrefix = {arXiv},
   primaryClass  = {cs.CV}
 }</pre>
-        <button class="copy" type="button" data-copy="bibtex-text"><svg width="16" height="16"><use href="#i-copy"/></svg><span>Copy</span></button>
       </div>
     </div>
   </section>
