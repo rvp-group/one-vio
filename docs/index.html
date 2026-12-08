@@ -3,26 +3,400 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>One-VIO</title>
-  <style>
-    :root { --fg: #1d1d1f; --muted: #6e6e73; --bg: #ffffff; --line: #e5e5ea; }
-    @media (prefers-color-scheme: dark) { :root { --fg: #f5f5f7; --muted: #a1a1a6; --bg: #111113; --line: #2c2c2e; } }
-    body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main { max-width: 760px; margin: 0 auto; padding: 64px 16px; }
-    h1 { font-size: 2.4rem; margin: 0 0 8px; }
-    .muted { color: var(--muted); }
-    section { border-top: 1px solid var(--line); padding: 20px 0; }
-    h2 { font-size: 1.1rem; margin: 0 0 4px; }
-  </style>
+  <title>One-VIO: Intrinsics and Extrinsics Calibration-Free Learned Visual-Inertial Odometry for Any Lens</title>
+  <meta name="description" content="One-VIO is a learned visual-inertial odometry that starts without intrinsics or extrinsics and estimates them online, for any lens.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="One-VIO: Calibration-Free Learned Visual-Inertial Odometry for Any Lens">
+  <meta property="og:description" content="A learned visual-inertial odometry that starts without intrinsics or extrinsics and estimates them online, for any lens.">
+  <meta property="og:url" content="https://rvp-group.github.io/one-vio/">
+  <meta property="og:image" content="https://rvp-group.github.io/one-vio/static/img/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="static/fonts/roboto-400.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="static/css/site.css">
+  <script>
+    document.documentElement.dataset.theme = /theme=dark/.test(location.hash) ? 'dark' : 'light';
+  </script>
+  <script type="importmap">
+    { "imports": { "three": "./static/vendor/three/three.module.min.js",
+                   "three/addons/": "./static/vendor/three/addons/" } }
+  </script>
 </head>
 <body>
-  <main>
-    <h1>One-VIO</h1>
-    <p class="muted">Project page under construction.</p>
-    <section><h2>Paper</h2><p class="muted">Coming soon.</p></section>
-    <section><h2>Code</h2><p class="muted">Coming soon.</p></section>
-    <section><h2>Video</h2><p class="muted">Coming soon.</p></section>
-    <section><h2>Citation</h2><p class="muted">Coming soon.</p></section>
-  </main>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></symbol>
+  <symbol id="i-demo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
+
+<div class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span>One</span>-VIO</a>
+    <nav aria-label="Sections">
+      <a class="wide" href="#abstract">Abstract</a><a href="#demo">Demo</a><a href="#method">Method</a><a href="#results">Results</a><a class="wide" href="#bibtex">BibTeX</a>
+    </nav>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Switch between light and dark mode"><svg><use href="#i-moon"/></svg></button>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <button class="icon-btn theme-toggle theme-float" type="button" aria-label="Switch between light and dark mode"><svg><use href="#i-moon"/></svg></button>
+  <div class="wrap">
+    <h1><span class="name">One-VIO</span>: <span class="sub">Intrinsics and Extrinsics Calibration-Free Learned Visual-Inertial Odometry for Any Lens</span></h1>
+    <p class="authors"><span>Luca Di Giammarino</span><span>Emanuele Giacomini</span></p>
+    <p class="affil">Sapienza University of Rome</p>
+    <div class="buttons">
+      <span class="btn soon" aria-disabled="true"><svg><use href="#i-paper"/></svg>Paper <span class="tag">arXiv soon</span></span>
+      <a class="btn primary" href="https://github.com/rvp-group/one-vio"><svg><use href="#i-github"/></svg>Code</a>
+      <a class="btn" href="#demo"><svg><use href="#i-demo"/></svg>Interactive demo</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="teaser" aria-label="Teaser">
+    <div class="wrap">
+      <figure class="fig">
+        <img src="static/fig/teaser.webp" width="2200" height="814" fetchpriority="high"
+             alt="Left: radar charts of the share of sequences tracked per dataset with the official and a nominal calibration. Middle: the same without calibration. One-VIO tracks 79 to 100 percent of the sequences of each dataset (TUM-VI: its held-out sequences), whereas each of the nine visual-inertial systems fails on most held-out sequences. Right: images of seven cameras from 77 to 195 degrees with straight 3D lines projected through the intrinsics One-VIO estimates.">
+      </figure>
+      <figcaption><b>Calibration-free visual-inertial odometry for any lens.</b> Without calibration, One-VIO tracks most
+        sequences of every dataset, whereas each of nine visual-inertial systems fails on most held-out sequences. Left:
+        tracked sequences with the official and a nominal calibration. Right: straight 3D lines (red) projected through
+        the intrinsics that One-VIO estimates without calibration for seven cameras from 77° to 195°. Platform photos from
+        the UZH-FPV, 4Seasons, LaMAria, and TUM-VI papers.</figcaption>
+    </div>
+  </section>
+
+  <section id="abstract" class="abstract">
+    <div class="wrap">
+      <div class="text" style="margin: 0 auto;">
+        <p class="eyebrow">Abstract</p>
+        <p>Visual-inertial odometry requires the camera intrinsics and the extrinsics to an inertial measurement unit (IMU),
+          which are often unknown or outdated. Learned odometry usually assumes a calibrated pinhole camera, and classical
+          systems need initial values for both. We present One-VIO, a learned visual-inertial odometry that starts without
+          intrinsics or extrinsics and estimates them online, for any lens. It tracks the unrectified images through one
+          camera model valid beyond 180°. A lens prior learned from over ten thousand real lens calibrations reduces the
+          ambiguity between focal length and distortion. Since the camera and the IMU rotate by the same angle, the
+          gyroscope constrains the focal length before the camera-IMU rotation is known. An inertial back-end then
+          estimates the rotation, lever arm, and time offset from identity. With the official calibration, One-VIO is as
+          accurate as the best visual-inertial systems on most of the seven datasets and fails on fewer sequences than any
+          of them. Without calibration, it tracks more than twice as many held-out sequences as the best of them and ranks
+          among the most accurate even against systems given the official calibration.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="wrap">
+      <p class="eyebrow">Interactive demo</p>
+      <h2>One-VIO started without calibration</h2>
+      <p class="lead text">One-VIO starts without intrinsics and without camera-IMU calibration. We use the official
+        calibration only to measure the errors.</p>
+
+      <div class="player" id="player" tabindex="0" aria-label="Demo player. Space: play or pause. Arrows: step. Brackets: previous or next sequence.">
+        <div class="ds-tabs" id="ds-tabs" role="tablist" aria-label="Dataset"></div>
+        <div class="seq-chips" id="seq-chips" aria-label="Sequence"></div>
+        <div class="seq-head">
+          <h3 id="seq-title">&nbsp;</h3>
+          <span class="phase" id="phase" aria-live="polite"></span>
+          <span class="right" id="seq-meta"></span>
+        </div>
+        <div class="caveat" id="caveat" role="note">
+          <div><b>4Seasons (car).</b> Near-planar car motion leaves the lever arm and the scale weakly
+            determined, so we do not expect an accurate calibration on these drives.</div>
+        </div>
+        <div class="stage">
+          <div class="images">
+            <div class="panel">
+              <canvas id="cv-patches" width="480" height="360" aria-label="Camera image with the tracked patches"></canvas>
+              <span class="label">1 &nbsp;Tracked patches</span>
+              <div class="keys"><span class="key"><i class="sq"></i>new patches</span><span class="key"><i class="dt"></i>tracked patches (opacity: confidence weight)</span></div>
+            </div>
+            <div class="panel">
+              <canvas id="cv-lens" width="480" height="360" aria-label="Camera image with straight 3D lines projected through the intrinsics"></canvas>
+              <span class="label">2 &nbsp;Intrinsics</span>
+              <div class="keys">
+                <label class="toggle"><input type="checkbox" id="t-init" checked><span class="key"><i class="ln" style="--c: var(--camera-init)"></i>initial intrinsics</span></label>
+                <label class="toggle"><input type="checkbox" id="t-est" checked><span class="key"><i class="ln" style="--c: var(--camera)"></i>estimated intrinsics</span></label>
+                <label class="toggle"><input type="checkbox" id="t-off" checked><span class="key"><i class="ds"></i>official intrinsics</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="panel scene">
+            <div class="canvas3d" id="scene-box">
+              <canvas id="cv-3d" aria-label="The map and the trajectory in 3D. Drag to turn, scroll or pinch to zoom."></canvas>
+              <span class="label">3 &nbsp;Map and trajectory</span>
+              <div class="viewbar" role="group" aria-label="View">
+                <button type="button" data-view="auto" aria-pressed="true">Auto</button>
+                <button type="button" data-view="follow" aria-pressed="false">Follow</button>
+                <button type="button" data-view="free" aria-pressed="false">Free</button>
+              </div>
+              <span class="gridnote" id="gridnote"></span>
+            </div>
+            <div class="keys">
+              <span class="key"><i class="ln" style="--c: var(--startup); opacity: .7"></i>start-up</span>
+              <span class="key"><i class="ln" style="--c: var(--primary)"></i>joint visual-inertial</span>
+              <label class="toggle" id="k-gt"><input type="checkbox" id="t-gt" checked><span class="key"><i class="ds"></i>ground truth</span></label>
+              <label class="toggle"><input type="checkbox" id="t-map" checked><span class="key"><i class="pt" style="--c: var(--map)"></i>map</span></label>
+              <label class="toggle"><input type="checkbox" id="t-local" checked><span class="key"><i class="pt" style="--c: var(--map-local)"></i>sliding window</span></label>
+              <label class="toggle"><input type="checkbox" id="t-obs" checked><span class="key"><i class="pt" style="--c: var(--camera)"></i>observed in the current frame</span></label>
+              <label class="toggle"><input type="checkbox" id="t-grey"><span class="key">colored by image intensity</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="transport">
+          <button class="play" id="play" type="button" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+          <button class="tbtn jump" id="jump" type="button" title="Go to where the joint visual-inertial optimization takes over">Skip start-up</button>
+          <div class="timeline" id="timeline">
+            <div class="track"><div class="band" id="tl-band"></div><div class="fill" id="tl-fill"></div></div>
+            <div class="ticks" id="tl-ticks"></div>
+            <div class="handover" id="tl-handover"></div>
+            <input type="range" id="scrub" min="0" max="1" value="0" step="1" aria-label="Time in the sequence">
+          </div>
+          <div class="clock" id="clock"><b>0.0 s</b> / 0.0 s</div>
+        </div>
+        <div class="controls2">
+          <span>Playback</span>
+          <div class="seg" role="group" aria-label="Playback rate" id="rate">
+            <button type="button" data-rate="0.5" aria-pressed="false">½×</button>
+            <button type="button" data-rate="1" aria-pressed="true">1×</button>
+            <button type="button" data-rate="2" aria-pressed="false">2×</button>
+          </div>
+          <span id="speed" class="tnum"></span>
+          <span class="sp"></span>
+          <button class="tbtn" id="prev" type="button" aria-label="Previous sequence">‹ Previous</button>
+          <button class="tbtn" id="next" type="button" aria-label="Next sequence">Next ›</button>
+        </div>
+        <div class="plots">
+          <div class="plot" id="plot-k"></div>
+          <div class="plot" id="plot-l"></div>
+        </div>
+        <div class="endcard" id="endcard"></div>
+        <video id="vid" muted playsinline preload="auto" style="position:absolute; width:2px; height:2px; opacity:0; pointer-events:none; left:0; top:0"></video>
+        <noscript><p>The demo player needs JavaScript.</p></noscript>
+      </div>
+
+      <p class="player-notes"><b>One-VIO starts far from the official calibration and ends close to it.</b> The mapping
+        error is the root-mean-square pixel distance between the official and the estimated intrinsics, at an image width
+        of 640 px. We picked the sequences at the 25th, 50th, and 75th percentiles of the error of One-VIO in each
+        dataset and show the runs whose calibration errors decrease.</p>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <p class="eyebrow">Method</p>
+      <h2>One camera model for any lens, constrained by a lens prior and the gyroscope</h2>
+      <p class="lead text">One-VIO is a sparse learned visual-inertial odometry. It estimates the
+        intrinsics jointly with the poses by bundle adjustment, and an inertial back-end adds metric scale and the
+        camera-IMU calibration.</p>
+      <figure>
+        <div class="fig"><img src="static/fig/overview_square.webp" width="2200" height="543" loading="lazy"
+             alt="Overview: input images and IMU, patch tracking on the unrectified images, a self-calibrating bundle adjustment with the lens prior, and a factor graph for the visual-inertial estimation that outputs a calibrated, metric trajectory."></div>
+        <figcaption><b>Overview of One-VIO.</b> In the factor graph, circles are variables, squares are factors, and black
+          squares are priors. The camera-IMU rotation (dashed) stays at its start-up estimate. Red: camera, blue: inertial
+          quantities.</figcaption>
+      </figure>
+      <ul class="points">
+        <li><b>One camera model for any lens</b><span>A polynomial in the incidence angle covers lenses from pinhole to
+          fisheye beyond 180°.</span></li>
+        <li><b>A prior learned from real lenses</b><span>A prior fitted to 10,892 real lens calibrations resolves the
+          ambiguity between focal length and distortion.</span></li>
+        <li><b>The gyroscope constrains the focal length</b><span>A wrong focal length makes the rotation the camera
+          observes too small or too large, which the gyroscope reveals before the camera-IMU rotation is known.</span></li>
+      </ul>
+
+      <h3>Initialization without calibration</h3>
+      <p class="text">Existing initializers need a calibrated camera. Ours first estimates the intrinsics.</p>
+      <figure>
+        <div class="fig"><img src="static/fig/init.webp" width="2200" height="374" loading="lazy"
+             alt="The four steps of the initialization: visual start-up with the intrinsics, rotation calibration, alignment and lever arm, and the joint visual-inertial optimization."></div>
+        <figcaption><b>Initialization without calibration.</b> The images (red) and the IMU (blue) pass through four steps.</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><b>Visual start-up</b>We estimate the intrinsics <span class="math"><b>K</b></span> over all frames each time their number doubles.</li>
+        <li><b>Rotation calibration</b>We estimate the camera-IMU rotation <span class="math"><b>R</b><sub>bc</sub></span>, the gyroscope bias <span class="math"><b>b</b><sub>g</sub></span>, and the time
+          offset <span class="math">t<sub>d</sub></span>.</li>
+        <li><b>Alignment and lever arm</b>We recover the scale <span class="math">s</span>, the gravity direction <span class="math"><b>R</b><sub>g</sub></span>, the velocities <span class="math"><b>v</b><sub>i</sub></span>, and
+          the lever arm <span class="math"><b>t</b><sub>bc</sub></span>.</li>
+        <li class="joint"><b>Joint visual-inertial optimization</b>A sliding window refines all of them but <span class="math"><b>R</b><sub>bc</sub></span>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="wrap">
+      <p class="eyebrow">Results</p>
+      <h2>Knowing the calibration barely changes how One-VIO performs, whereas it decides whether the competitors track at all</h2>
+      <p class="lead text">We compare One-VIO with 12 established systems on 134 sequences of seven datasets, given the
+        official calibration, a nominal one from the camera datasheet, or none. 109 of the sequences are held out.</p>
+      <div class="stats">
+        <div class="stat"><div class="big">101<small>/109</small></div>
+          <p>held-out sequences tracked <b>without calibration</b>, against 49 for the best competitor.</p></div>
+        <div class="stat"><div class="big">11<small>/109</small></div>
+          <p>held-out sequences failed <b>with the official calibration</b>, against 27 for the best competitor.</p></div>
+        <div class="stat"><div class="big">1.1<small> px@640</small></div>
+          <p>median mapping error of the <b>intrinsics estimated without calibration</b>, over 10 times lower than
+          AnyCalib.</p></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Method</th><th colspan="2">(a) Official</th><th colspan="2">(b) Nominal</th><th colspan="2">(c) None</th></tr>
+            <tr><th></th><th>Tracked ↑</th><th>AUC ↑</th><th>Tracked ↑</th><th>AUC ↑</th><th>Tracked ↑</th><th>AUC ↑</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>DM-VIO</td><td>79/109</td><td>0.67</td><td>19/109</td><td>0.12</td><td>0/109</td><td>0.00</td></tr>
+            <tr><td>ORB-SLAM3</td><td>46/109</td><td>0.37</td><td>25/109</td><td>0.16</td><td>0/109</td><td>0.00</td></tr>
+            <tr><td>VINS-Mono</td><td>73/109</td><td>0.56</td><td class="snd">61/109</td><td>0.37</td><td>41/109</td><td>0.20</td></tr>
+            <tr class="sub"><td>+ AnyCalib</td><td></td><td></td><td></td><td></td><td class="snd">49/109</td><td class="snd">0.29</td></tr>
+            <tr><td>OpenVINS</td><td>52/109</td><td>0.43</td><td>42/109</td><td>0.33</td><td>13/109</td><td>0.10</td></tr>
+            <tr class="sub"><td>+ AnyCalib</td><td></td><td></td><td></td><td></td><td>10/109</td><td>0.09</td></tr>
+            <tr><td>OKVIS2</td><td>55/109</td><td>0.48</td><td>43/109</td><td>0.32</td><td>4/109</td><td>0.03</td></tr>
+            <tr><td>Basalt</td><td>75/109</td><td>0.57</td><td>52/109</td><td>0.33</td><td>6/109</td><td>0.03</td></tr>
+            <tr><td>ROVIO</td><td>36/109</td><td>0.27</td><td>38/109</td><td>0.26</td><td>1/109</td><td>0.01</td></tr>
+            <tr><td>SVO Pro</td><td>78/109</td><td>0.64</td><td>60/109</td><td class="snd">0.42</td><td>1/109</td><td>0.00</td></tr>
+            <tr><td>DBA-Fusion</td><td class="snd">82/109</td><td class="snd">0.69</td><td>57/109</td><td>0.38</td><td>0/109</td><td>0.00</td></tr>
+            <tr class="gray sep"><td>DPVO</td><td>84/95</td><td>0.72</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr class="gray"><td>DROID-SLAM</td><td>77/83*</td><td>0.75</td><td>–</td><td>–</td><td>–</td><td>–</td></tr>
+            <tr class="gray"><td>DroidCalib</td><td>50/95</td><td>0.47</td><td>46/95</td><td>0.38</td><td>37/95</td><td>0.29</td></tr>
+            <tr class="ours sep"><td>One-VIO</td><td class="fst">98/109</td><td class="fst">0.86</td><td class="fst">98/109</td><td class="fst">0.86</td><td class="fst">101/109</td><td class="fst">0.87</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-caption muted" style="font-size:15px"><b style="color:var(--ink); font-weight:500">Tracking and accuracy in the three calibration settings.</b>
+        Held-out sequences tracked and area under the error curve (AUC). Gray: visual systems, which do not compete for the
+        marks and are not evaluated on TUM-VI. DPVO and DROID-SLAM run in (a) only. + AnyCalib: intrinsics from AnyCalib.
+        *We skip DROID-SLAM on 11 sequences of LaMAria and 1 of 4Seasons. <span class="legend-marks">Best results are
+        highlighted as <span class="fst">first</span> and <span class="snd">second</span>.</span>
+        A run fails on a crash, missing poses, a coverage below 90 %, or an error of at least <span class="math">τ</span>, 10 % of its dataset's mean
+        trajectory length. The AUC is the mean of <span class="math"><span class="rm">1 − </span>e<span class="rm">/</span>τ</span> over the held-out sequences, with <span class="math">e</span> the ATE and 0 for a failed
+        sequence.</p>
+
+      <div class="figgrid">
+        <figure class="wide">
+          <div class="fig"><img src="static/fig/nocalib_traj.webp" width="2200" height="547" loading="lazy"
+               alt="Top views of one trajectory per dataset estimated without calibration, against the ground truth, with the ATE below each panel."></div>
+          <figcaption><b>Trajectories without calibration.</b> Top views of one sequence per dataset, at the median error of
+            One-VIO among the tracked held-out sequences with dense ground truth (EuRoC: development data, TUM-VI: ground
+            truth only in the start and end room). SE(3) alignment. The ATE is given below each panel.</figcaption>
+        </figure>
+        <figure class="wide">
+          <div class="fig"><img src="static/fig/cumulative.webp" width="2200" height="623" loading="lazy"
+               alt="Cumulative error curves of the held-out sequences in the three calibration settings. The One-VIO curve is the highest in each."></div>
+          <figcaption><b>Cumulative error curves of the held-out sequences: One-VIO has the highest curve in all three
+            settings.</b> The share of the held-out sequences tracked with an error below a fraction of <span class="math">τ</span>. The area under
+            each curve is the AUC of the table above, including the two AnyCalib variants in (c).</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img src="static/fig/nocalib_lenses.webp" width="1100" height="784" loading="lazy"
+               alt="Frames of four sequences with straight 3D lines projected through the initial intrinsics, the intrinsics One-VIO estimates without calibration, and the official calibration."></div>
+          <figcaption><b>Intrinsics estimated without calibration.</b> Straight 3D lines, 15° apart, projected through the
+            initial intrinsics, those that One-VIO estimates without calibration, and the official calibration, on a frame
+            of four of the sequences above.</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img src="static/fig/lenses.webp" width="1100" height="606" loading="lazy"
+               alt="Left: radial profiles of real lens calibrations and the fitted prior. Right: mapping error without and with the prior on TartanAir v2 segments."></div>
+          <figcaption><b>Real lenses and the learned prior.</b> Left: radial profiles of 10,892 real lens calibrations, the
+            prior fitted to them, reference projections, and three cameras of our experiments. Right: mapping error at the
+            true focal length and principal point, without and with the prior, at the first solve and at the end of the
+            run, on 40 held-out TartanAir v2 segments of four lens groups with exact intrinsics, camera only, started
+            without calibration.</figcaption>
+        </figure>
+      </div>
+
+      <details class="more">
+        <summary>More qualitative results, from the supplementary material</summary>
+        <div class="figgrid">
+          <figure class="wide">
+            <div class="fig"><img src="static/fig/supp_qualitative_2.webp" width="2200" height="1734" loading="lazy"
+                 alt="Qualitative results on Hilti 2022 and LaMAria: frames with the estimated lens, top views of the trajectories of One-VIO and the nine visual-inertial systems, and the mapping error of the intrinsics over time."></div>
+            <figcaption><b>Qualitative results: Hilti 2022 and LaMAria.</b> Left: a frame with the lens that One-VIO
+              estimates without calibration (red grid), and the image radius <span class="math"><span class="frac"><span>1</span><span>2</span></span><span class="rm">(</span>f<sub>x</sub><span class="rm"> + </span>f<sub>y</sub><span class="rm">)</span>&#8201;g<span class="rm">(</span>θ<span class="rm">)</span></span> of the
+              official camera, of the starts of (b) and (c), and of the final estimates. Right: the trajectories of One-VIO,
+              the ground truth, and the nine visual-inertial systems in (a), (b), and (c), in top view and aligned as in the
+              tables, with the median error of One-VIO over its runs and the number of other systems that fail. Bottom: the
+              mapping error of the estimated intrinsics over time in (b) and (c). Vertical lines mark where the joint
+              visual-inertial optimization takes over.</figcaption>
+          </figure>
+          <figure class="wide">
+            <div class="fig"><img src="static/fig/supp_qualitative_1.webp" width="2200" height="2516" loading="lazy"
+                 alt="Qualitative results on 4Seasons, EuRoC, and TUM RS-VI, in the same layout."></div>
+            <figcaption><b>Qualitative results: 4Seasons, EuRoC (development data), and TUM RS-VI</b>, as above.</figcaption>
+          </figure>
+          <figure class="wide">
+            <div class="fig"><img src="static/fig/supp_qualitative_3.webp" width="2200" height="1734" loading="lazy"
+                 alt="Qualitative results on UZH-FPV and TUM-VI, in the same layout."></div>
+            <figcaption><b>Qualitative results: UZH-FPV and TUM-VI</b>, as above. On TUM-VI with the official calibration,
+              the trajectory of One-VIO is that of one of its runs, not of the median run.</figcaption>
+          </figure>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="bibtex">
+    <div class="wrap">
+      <p class="eyebrow">Citation</p>
+      <h2>BibTeX</h2>
+      <div class="bib">
+        <pre id="bibtex-text">@misc{digiammarino2026onevio,
+  title         = {One-VIO: Intrinsics and Extrinsics Calibration-Free Learned Visual-Inertial Odometry for Any Lens},
+  author        = {Di Giammarino, Luca and Giacomini, Emanuele},
+  year          = {2026},
+  eprint        = {XXXX.XXXXX},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
+}</pre>
+        <button class="copy" type="button" data-copy="bibtex-text"><svg width="16" height="16"><use href="#i-copy"/></svg><span>Copy</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <h4>One-VIO</h4>
+      <p>Robots Vision and Perception group (RVP), Sapienza University of Rome.<br>
+        We will release the code under the <a href="https://github.com/rvp-group/one-vio/blob/main/LICENSE">BSD 3-Clause License</a>.</p>
+      <p>Built with <a href="https://threejs.org">three.js</a> (MIT). Fonts: Roboto (Apache 2.0) and the KaTeX fonts
+        (MIT).</p>
+    </div>
+    <div>
+      <h4>Datasets of the demo frames</h4>
+      <ul>
+        <li><a href="https://projects.asl.ethz.ch/datasets/euroc-mav/">EuRoC MAV</a>, ETH Zurich: in copyright, non-commercial use permitted</li>
+        <li><a href="https://cvg.cit.tum.de/data/datasets/visual-inertial-dataset">TUM-VI</a>: CC BY 4.0</li>
+        <li><a href="https://fpv.ifi.uzh.ch/">UZH-FPV</a>: CC BY-NC-SA 3.0</li>
+        <li><a href="https://hilti-challenge.com/dataset-2022.html">Hilti SLAM Challenge 2022</a>: CC BY-NC-SA 3.0</li>
+        <li><a href="https://lamaria.ethz.ch/">LaMAria</a>: CC BY 4.0</li>
+        <li><a href="https://cvg.cit.tum.de/data/datasets/rolling-shutter-dataset">TUM RS-VI</a></li>
+        <li><a href="https://cvg.cit.tum.de/data/datasets/4seasons-dataset">4Seasons</a>, Artisense: CC BY-NC-SA 4.0</li>
+      </ul>
+      <p style="margin-top:8px">We share the demo frames of UZH-FPV, Hilti 2022, and 4Seasons under their CC BY-NC-SA licenses.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+  <img alt="">
+  <button class="icon-btn" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+</dialog>
+
+<script type="module" src="static/js/page.js"></script>
+<script type="module" src="static/js/player.js"></script>
 </body>
 </html>

@@ -1,0 +1,598 @@
+{
+ "sequences": [
+  {
+   "dataset": "euroc",
+   "sequence": "MH_03_medium",
+   "name": "EuRoC",
+   "platform": "drone",
+   "fov": 98,
+   "ink": "#0E6B73",
+   "held_out": false,
+   "duration_s": 134.95,
+   "images": 2700,
+   "camera_hz": 20.0,
+   "t_switch": 29.75,
+   "play_s": 33.8,
+   "speed_joint": 4,
+   "image_wh": [
+    752,
+    480
+   ],
+   "panel_wh": [
+    480,
+    306
+   ],
+   "end": {
+    "mapping_error_px": 1.257,
+    "focal_error_pct": 0.401,
+    "lever_arm_error_cm": 2.28,
+    "trajectory_error_m": 0.131,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 130.8,
+    "trajectory_error_pct": 0.1
+   },
+   "folder": "euroc_MH_03_medium"
+  },
+  {
+   "dataset": "euroc",
+   "sequence": "V2_01_easy",
+   "name": "EuRoC",
+   "platform": "drone",
+   "fov": 98,
+   "ink": "#0E6B73",
+   "held_out": false,
+   "duration_s": 113.95,
+   "images": 2280,
+   "camera_hz": 20.0,
+   "t_switch": 40.75,
+   "play_s": 28.6,
+   "speed_joint": 4,
+   "image_wh": [
+    752,
+    480
+   ],
+   "panel_wh": [
+    480,
+    306
+   ],
+   "end": {
+    "mapping_error_px": 1.269,
+    "focal_error_pct": 0.835,
+    "lever_arm_error_cm": 3.06,
+    "trajectory_error_m": 0.078,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 36.4,
+    "trajectory_error_pct": 0.215
+   },
+   "folder": "euroc_V2_01_easy"
+  },
+  {
+   "dataset": "euroc",
+   "sequence": "V2_03_difficult",
+   "name": "EuRoC",
+   "platform": "drone",
+   "fov": 98,
+   "ink": "#0E6B73",
+   "held_out": false,
+   "duration_s": 116.75,
+   "images": 1922,
+   "camera_hz": 20.0,
+   "t_switch": 13.1,
+   "play_s": 29.2,
+   "speed_joint": 4,
+   "image_wh": [
+    752,
+    480
+   ],
+   "panel_wh": [
+    480,
+    306
+   ],
+   "end": {
+    "mapping_error_px": 1.454,
+    "focal_error_pct": 1.208,
+    "lever_arm_error_cm": 1.7,
+    "trajectory_error_m": 0.107,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 86.6,
+    "trajectory_error_pct": 0.123
+   },
+   "folder": "euroc_V2_03_difficult"
+  },
+  {
+   "dataset": "tumvi",
+   "sequence": "magistrale2",
+   "name": "TUM-VI",
+   "platform": "handheld",
+   "fov": 195,
+   "ink": "#8A5A12",
+   "held_out": true,
+   "duration_s": 540.47,
+   "images": 10810,
+   "camera_hz": 20.0,
+   "t_switch": 22.351,
+   "play_s": 60.0,
+   "speed_joint": 9.52,
+   "image_wh": [
+    512,
+    512
+   ],
+   "panel_wh": [
+    400,
+    400
+   ],
+   "end": {
+    "mapping_error_px": 0.548,
+    "focal_error_pct": 0.279,
+    "lever_arm_error_cm": 0.44,
+    "trajectory_error_m": 1.171,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 561.0,
+    "trajectory_error_pct": 0.209
+   },
+   "folder": "tumvi_magistrale2"
+  },
+  {
+   "dataset": "tumvi",
+   "sequence": "magistrale3",
+   "name": "TUM-VI",
+   "platform": "handheld",
+   "fov": 195,
+   "ink": "#8A5A12",
+   "held_out": true,
+   "duration_s": 485.12,
+   "images": 9703,
+   "camera_hz": 20.0,
+   "t_switch": 18.801,
+   "play_s": 60.0,
+   "speed_joint": 8.43,
+   "image_wh": [
+    512,
+    512
+   ],
+   "panel_wh": [
+    400,
+    400
+   ],
+   "end": {
+    "mapping_error_px": 0.708,
+    "focal_error_pct": 0.345,
+    "lever_arm_error_cm": 0.62,
+    "trajectory_error_m": 1.672,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 566.0,
+    "trajectory_error_pct": 0.295
+   },
+   "folder": "tumvi_magistrale3"
+  },
+  {
+   "dataset": "tumvi",
+   "sequence": "outdoors8",
+   "name": "TUM-VI",
+   "platform": "handheld",
+   "fov": 195,
+   "ink": "#8A5A12",
+   "held_out": true,
+   "duration_s": 810.63,
+   "images": 16213,
+   "camera_hz": 20.0,
+   "t_switch": 14.151,
+   "play_s": 60.0,
+   "speed_joint": 14.11,
+   "image_wh": [
+    512,
+    512
+   ],
+   "panel_wh": [
+    400,
+    400
+   ],
+   "end": {
+    "mapping_error_px": 0.645,
+    "focal_error_pct": 0.285,
+    "lever_arm_error_cm": 0.5,
+    "trajectory_error_m": 11.421,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 986.0,
+    "trajectory_error_pct": 1.158
+   },
+   "folder": "tumvi_outdoors8"
+  },
+  {
+   "dataset": "uzhfpv",
+   "sequence": "indoor_45_13",
+   "name": "UZH-FPV",
+   "platform": "racing drone",
+   "fov": 186,
+   "ink": "#0E6B73",
+   "held_out": true,
+   "duration_s": 61.9,
+   "images": 1740,
+   "camera_hz": 30.14,
+   "t_switch": 21.232,
+   "play_s": 15.6,
+   "speed_joint": 4,
+   "image_wh": [
+    640,
+    480
+   ],
+   "panel_wh": [
+    480,
+    360
+   ],
+   "end": {
+    "mapping_error_px": 1.59,
+    "focal_error_pct": 0.797,
+    "lever_arm_error_cm": 1.46,
+    "trajectory_error_m": 0.655,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 159.0,
+    "trajectory_error_pct": 0.412
+   },
+   "folder": "uzhfpv_indoor_45_13"
+  },
+  {
+   "dataset": "uzhfpv",
+   "sequence": "indoor_45_9",
+   "name": "UZH-FPV",
+   "platform": "racing drone",
+   "fov": 186,
+   "ink": "#0E6B73",
+   "held_out": true,
+   "duration_s": 71.75,
+   "images": 1984,
+   "camera_hz": 30.14,
+   "t_switch": 19.971,
+   "play_s": 17.9,
+   "speed_joint": 4,
+   "image_wh": [
+    640,
+    480
+   ],
+   "panel_wh": [
+    480,
+    360
+   ],
+   "end": {
+    "mapping_error_px": 1.632,
+    "focal_error_pct": 0.94,
+    "lever_arm_error_cm": 1.16,
+    "trajectory_error_m": 0.53,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 127.1,
+    "trajectory_error_pct": 0.417
+   },
+   "folder": "uzhfpv_indoor_45_9"
+  },
+  {
+   "dataset": "uzhfpv",
+   "sequence": "outdoor_forward_1",
+   "name": "UZH-FPV",
+   "platform": "racing drone",
+   "fov": 186,
+   "ink": "#0E6B73",
+   "held_out": true,
+   "duration_s": 85.72,
+   "images": 2390,
+   "camera_hz": 30.14,
+   "t_switch": 17.482,
+   "play_s": 21.5,
+   "speed_joint": 4,
+   "image_wh": [
+    640,
+    480
+   ],
+   "panel_wh": [
+    480,
+    360
+   ],
+   "end": {
+    "mapping_error_px": 0.474,
+    "focal_error_pct": 0.068,
+    "lever_arm_error_cm": 2.22,
+    "trajectory_error_m": 1.204,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 229.1,
+    "trajectory_error_pct": 0.526
+   },
+   "folder": "uzhfpv_outdoor_forward_1"
+  },
+  {
+   "dataset": "hilti2022",
+   "sequence": "exp05_construction_upper_level_2",
+   "name": "Hilti 2022",
+   "platform": "handheld",
+   "fov": 126,
+   "ink": "#8A5A12",
+   "held_out": true,
+   "duration_s": 124.74,
+   "images": 4991,
+   "camera_hz": 40.0,
+   "t_switch": 14.549,
+   "play_s": 31.2,
+   "speed_joint": 4,
+   "image_wh": [
+    720,
+    528
+   ],
+   "panel_wh": [
+    480,
+    352
+   ],
+   "end": {
+    "mapping_error_px": 0.667,
+    "focal_error_pct": 0.124,
+    "lever_arm_error_cm": 0.7,
+    "trajectory_error_m": 0.301,
+    "trajectory_error_kind": "control-point error",
+    "trajectory_length_m": 70.6,
+    "trajectory_error_pct": 0.427
+   },
+   "folder": "hilti2022_exp05_construction_upper_level_2"
+  },
+  {
+   "dataset": "hilti2022",
+   "sequence": "exp15_attic_to_upper_gallery",
+   "name": "Hilti 2022",
+   "platform": "handheld",
+   "fov": 126,
+   "ink": "#8A5A12",
+   "held_out": true,
+   "duration_s": 260.28,
+   "images": 10413,
+   "camera_hz": 40.0,
+   "t_switch": 21.724,
+   "play_s": 60.0,
+   "speed_joint": 4.37,
+   "image_wh": [
+    720,
+    528
+   ],
+   "panel_wh": [
+    480,
+    352
+   ],
+   "end": {
+    "mapping_error_px": 0.93,
+    "focal_error_pct": 0.422,
+    "lever_arm_error_cm": 0.55,
+    "trajectory_error_m": 0.362,
+    "trajectory_error_kind": "control-point error",
+    "trajectory_length_m": 143.2,
+    "trajectory_error_pct": 0.252
+   },
+   "folder": "hilti2022_exp15_attic_to_upper_gallery"
+  },
+  {
+   "dataset": "lamaria",
+   "sequence": "R_10_hard",
+   "name": "LaMAria",
+   "platform": "smart glasses",
+   "fov": 150,
+   "ink": "#5B3E96",
+   "held_out": true,
+   "duration_s": 936.1,
+   "images": 18723,
+   "camera_hz": 20.0,
+   "t_switch": 14.15,
+   "play_s": 60.0,
+   "speed_joint": 16.33,
+   "image_wh": [
+    640,
+    480
+   ],
+   "panel_wh": [
+    480,
+    360
+   ],
+   "end": {
+    "mapping_error_px": 0.706,
+    "focal_error_pct": 0.032,
+    "lever_arm_error_cm": 0.2,
+    "trajectory_error_m": 7.495,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 1342.0,
+    "trajectory_error_pct": 0.558
+   },
+   "folder": "lamaria_R_10_hard"
+  },
+  {
+   "dataset": "lamaria",
+   "sequence": "sequence_1_20",
+   "name": "LaMAria",
+   "platform": "smart glasses",
+   "fov": 150,
+   "ink": "#5B3E96",
+   "held_out": true,
+   "duration_s": 1013.05,
+   "images": 20262,
+   "camera_hz": 20.0,
+   "t_switch": 10.95,
+   "play_s": 60.0,
+   "speed_joint": 17.5,
+   "image_wh": [
+    640,
+    480
+   ],
+   "panel_wh": [
+    480,
+    360
+   ],
+   "end": {
+    "mapping_error_px": 1.784,
+    "focal_error_pct": 0.402,
+    "lever_arm_error_cm": 0.25,
+    "trajectory_error_m": 1.643,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 1146.5,
+    "trajectory_error_pct": 0.143
+   },
+   "folder": "lamaria_sequence_1_20"
+  },
+  {
+   "dataset": "tumrsvi",
+   "sequence": "seq3",
+   "name": "TUM RS-VI",
+   "platform": "handheld",
+   "fov": 101,
+   "ink": "#8A5A12",
+   "held_out": true,
+   "duration_s": 50.25,
+   "images": 1006,
+   "camera_hz": 20.0,
+   "t_switch": 9.35,
+   "play_s": 12.6,
+   "speed_joint": 4,
+   "image_wh": [
+    1280,
+    1024
+   ],
+   "panel_wh": [
+    480,
+    384
+   ],
+   "end": {
+    "mapping_error_px": 0.898,
+    "focal_error_pct": 0.29,
+    "lever_arm_error_cm": 1.77,
+    "trajectory_error_m": 0.062,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 44.0,
+    "trajectory_error_pct": 0.142
+   },
+   "folder": "tumrsvi_seq3"
+  },
+  {
+   "dataset": "tumrsvi",
+   "sequence": "seq4",
+   "name": "TUM RS-VI",
+   "platform": "handheld",
+   "fov": 101,
+   "ink": "#8A5A12",
+   "held_out": true,
+   "duration_s": 38.0,
+   "images": 761,
+   "camera_hz": 20.0,
+   "t_switch": 5.35,
+   "play_s": 9.6,
+   "speed_joint": 4,
+   "image_wh": [
+    1280,
+    1024
+   ],
+   "panel_wh": [
+    480,
+    384
+   ],
+   "end": {
+    "mapping_error_px": 2.716,
+    "focal_error_pct": 1.34,
+    "lever_arm_error_cm": 1.89,
+    "trajectory_error_m": 0.069,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 30.0,
+    "trajectory_error_pct": 0.23
+   },
+   "folder": "tumrsvi_seq4"
+  },
+  {
+   "dataset": "tumrsvi",
+   "sequence": "seq8",
+   "name": "TUM RS-VI",
+   "platform": "handheld",
+   "fov": 101,
+   "ink": "#8A5A12",
+   "held_out": true,
+   "duration_s": 53.2,
+   "images": 1065,
+   "camera_hz": 20.0,
+   "t_switch": 2.1,
+   "play_s": 13.3,
+   "speed_joint": 4,
+   "image_wh": [
+    1280,
+    1024
+   ],
+   "panel_wh": [
+    480,
+    384
+   ],
+   "end": {
+    "mapping_error_px": 0.57,
+    "focal_error_pct": 0.319,
+    "lever_arm_error_cm": 0.54,
+    "trajectory_error_m": 0.041,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 46.2,
+    "trajectory_error_pct": 0.089
+   },
+   "folder": "tumrsvi_seq8"
+  },
+  {
+   "dataset": "4seasons",
+   "sequence": "business_2021-02-25_14-16-43",
+   "name": "4Seasons",
+   "platform": "car",
+   "fov": 77,
+   "ink": "#A13A3A",
+   "held_out": true,
+   "duration_s": 415.27,
+   "images": 12540,
+   "camera_hz": 30.3,
+   "t_switch": 62.337,
+   "play_s": 60.0,
+   "speed_joint": 7.95,
+   "image_wh": [
+    800,
+    304
+   ],
+   "panel_wh": [
+    480,
+    182
+   ],
+   "end": {
+    "mapping_error_px": 1.528,
+    "focal_error_pct": 1.163,
+    "lever_arm_error_cm": 10.24,
+    "trajectory_error_m": 7.127,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 3255.2,
+    "trajectory_error_pct": 0.219
+   },
+   "folder": "4seasons_business_2021-02-25_14-16-43"
+  },
+  {
+   "dataset": "4seasons",
+   "sequence": "neighbor_2021-02-25_13-25-15",
+   "name": "4Seasons",
+   "platform": "car",
+   "fov": 77,
+   "ink": "#A13A3A",
+   "held_out": true,
+   "duration_s": 307.76,
+   "images": 9259,
+   "camera_hz": 30.3,
+   "t_switch": 41.415,
+   "play_s": 60.0,
+   "speed_joint": 5.36,
+   "image_wh": [
+    800,
+    304
+   ],
+   "panel_wh": [
+    480,
+    182
+   ],
+   "end": {
+    "mapping_error_px": 1.715,
+    "focal_error_pct": 1.295,
+    "lever_arm_error_cm": 5.59,
+    "trajectory_error_m": 8.055,
+    "trajectory_error_kind": "ATE",
+    "trajectory_length_m": 1887.5,
+    "trajectory_error_pct": 0.427
+   },
+   "folder": "4seasons_neighbor_2021-02-25_13-25-15"
+  }
+ ]
+}
