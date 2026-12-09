@@ -85,10 +85,6 @@ sub, sup { font-size: .72em; line-height: 0; }
 .btn svg { width: 18px; height: 18px; flex: none; }
 .btn.primary { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
 .btn.primary:hover { filter: brightness(1.08); }
-.btn.soon { color: var(--muted); cursor: default; }
-.btn.soon:hover { background: var(--bg); }
-.btn .tag { font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
-  border: 1px solid var(--line); border-radius: 999px; padding: 3px 7px; }
 
 section { padding: 72px 0; }
 section + section { border-top: 1px solid var(--line); }
